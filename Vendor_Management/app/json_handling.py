@@ -1,6 +1,17 @@
 import json
 
 def json_to_dict(path): # importing the data from the json into the dictionary
+    """
+    Write from json file to python dict
+
+    Parameters:
+    path - string
+
+    Returns:
+    data - dictionary
+    failed to read data - data not read
+    """
+
     try:
         with open (path, "r") as file: # open file in read mode
             data = json.load(file) # read file into data
@@ -10,6 +21,18 @@ def json_to_dict(path): # importing the data from the json into the dictionary
     
 
 def dict_to_json(path, data): # saving any updated data back to the json
+    """
+    Write from python dict to json file
+    
+    Parameters:
+    path - string
+    data - dictionary
+
+    Returns:
+    data written - data written
+    failed to write data - data not written
+    """
+
     try:
         with open (path, "w") as file: # open file in write mode
             json.dump(data, file) # overwrite old data with new data

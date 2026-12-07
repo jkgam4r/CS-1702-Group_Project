@@ -35,6 +35,18 @@ json_path = "vendor_data.json"
 vendor_data = {}
 
 def add_vendor(name, food_type, location):
+    """
+    Add a new vendor to the vendor_data.json file
+
+    Parameters:
+    name - string
+    food_type - string
+    location - string
+
+    Returns:
+    False - vendor not added
+    True - vendor added
+    """
 
     # invalid type
     try:
@@ -78,6 +90,17 @@ def add_vendor(name, food_type, location):
 
 
 def view_vendor(name):
+    """
+    View vendor data from file
+
+    Parameters:
+    name - string
+
+    Returns:
+    [False, ""] - vendor not found
+    [True, [name, food type, location]] - vendor found and data returned
+    """
+
     try:
         viewing_vendor = []
         viewing_vendor = vendor_data[name]
@@ -92,6 +115,21 @@ def view_vendor(name):
 
 
 def update_vendor(name, new_data: list):
+    """
+    Update vendor data from file
+
+    Parameters:
+    name - string
+    new_data - [food type, location]
+
+    Returns:
+    False - vendor not updated
+    True - vendor updated
+
+    Note:
+    Vendor name cannot be updated, due to key issues
+    """
+
     # if vendor exists
     vendor_exists = view_vendor(name) # use index 0 to access the true or false part
     if vendor_exists[0] == False: # vendor not found
@@ -107,7 +145,12 @@ def update_vendor(name, new_data: list):
         return False
 
     # data loaded correctly
-    vendor_data.update({name: [new_data]}) # update vendor
+    old_data: list = view_vendor(name)[1] # get old data to overwrite the food type and location of
+    old_data[1] = new_data[0] # overwrite food type
+    old_data[2] = new_data[1] # overwrite location
+    # now the list old_data should be [name, NEW food type, NEW location] bc cant update names, this is why i had to add this bit and change all the parameters slightly
+
+    vendor_data.update({name: [old_data]}) # update vendor
     write_result = dict_to_json(json_path, vendor_data) # write data back to file
 
     if write_result == "data written": # written successfully
@@ -122,6 +165,18 @@ def update_vendor(name, new_data: list):
 
 
 def delete_vendor(name, confirmation):
+    """
+    Delete vendor data from file
+
+    Parameters:
+    name - string
+    confirmation - bool
+
+    Returns:
+    False - vendor not deleted
+    True - vendor deleted
+    """
+
     # if vendor exists
     vendor_exists = view_vendor(name) # use index 0 to access the true or false part
     if vendor_exists[0] == False: # vendor not found
@@ -138,7 +193,7 @@ def delete_vendor(name, confirmation):
         elif vendor_deleted == False:
             print("vendor not deleted, error")
             return False
-        else:
+        else: # for if a boolean is None somehow
             print("error not deleted, error")
             return False
 
