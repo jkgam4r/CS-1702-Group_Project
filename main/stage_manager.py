@@ -3,3 +3,6 @@ def getID(stage_name):
 
 def Validate_Stage_Data(stage_data):
     return
+
+def view_stage(stage_name):
+    return
