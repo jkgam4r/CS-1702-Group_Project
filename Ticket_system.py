@@ -15,6 +15,14 @@ def add_ticket(tickets, name, price, quantity):
     }
     tickets.append(ticket_data)
 
+def update_ticket(tickets, name, new_price, new_quantity):
+    for ticket in tickets:
+        if ticket["Ticket_Type"] == name:
+            ticket["Price"] = new_price
+            ticket["Quantity"] = new_quantity
+            break
+        
+
 if __name__ == "__main__":
     print("1. Load Ticket Data")
     print("2. Add Ticket")
