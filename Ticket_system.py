@@ -21,3 +21,15 @@ def add_ticket(ticket_data):
 
 
 print("1. Load Ticket Data \n2. Add Ticket Data")
+Choice = input("Enter your choice: ")
+
+
+def test_add_ticket():
+    tickets = []
+    add_ticket(tickets, "VIP", 100, 50)
+
+    assert len(tickets) == 1
+    assert tickets[0]["name"] == "VIP"
+
+
+
