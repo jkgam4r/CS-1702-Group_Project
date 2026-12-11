@@ -68,9 +68,7 @@ def add_vendor(name, food_type, location):
 
     # name is usable, add vendor to dictionary
     vendor_data = json_to_dict(json_path) # import all vendors from file
-    try:
-        vendor_data = dict(vendor_data)
-    except TypeError: # failed to read data error
+    if type(vendor_data) != dict:
         print("error in loading vendor data from file")
         return False
     
@@ -100,6 +98,13 @@ def view_vendor(name):
     [False, ""] - vendor not found
     [True, [name, food type, location]] - vendor found and data returned
     """
+    if type(name) != str:
+        return [False, ""]
+
+    vendor_data = json_to_dict(json_path) # import all vendors from file
+    if type(vendor_data) != dict:
+        print("error in loading vendor data from file")
+        return [False, ""]
 
     try:
         viewing_vendor = []
