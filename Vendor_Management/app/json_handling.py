@@ -1,4 +1,5 @@
 import json
+import os
 
 def json_to_dict(path): # importing the data from the json into the dictionary
     """
@@ -32,6 +33,9 @@ def dict_to_json(path, data): # saving any updated data back to the json
     data written - data written
     failed to write data - data not written
     """
+
+    if not os.path.isfile(path): # if file doesnt exist
+        return "failed to write data"
 
     try:
         with open (path, "w") as file: # open file in write mode

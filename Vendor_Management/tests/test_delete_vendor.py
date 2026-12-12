@@ -7,6 +7,7 @@ def test_valid_delete_vendor():
         result = delete_vendor("Hot Dog Men", True) # valid vendor with confirmation
         assert result == True # vendor deleted successfully
     finally:
+        print()
         add_vendor("Hot Dog Men", "Hot Dogs", "Stage_1") # the test should pass, so need to put the vendor back
 
 def test_boundary_delete_vendor():

@@ -29,9 +29,8 @@ to use json, use the functions jamie put on main, will have them in another file
 it maps directly to a dictionary
 '''
 
-import json
 from app.json_handling import json_to_dict, dict_to_json
-json_path = "vendor_data.json"
+json_path = "app/vendor_data.json"
 vendor_data = {}
 
 def add_vendor(name, food_type, location):
@@ -48,11 +47,15 @@ def add_vendor(name, food_type, location):
     True - vendor added
     """
 
-    # invalid type
-    try:
-        name = str(name)
-    except TypeError:
+    # invalid types
+    if type(name) != str:
         print("vendor name must be a string")
+        return False
+    if type(food_type) != str:
+        print("vendor food type must be a string")
+        return False
+    if type(location) != str:
+        print("vendor location must be a string")
         return False
 
     # name blank
@@ -73,7 +76,8 @@ def add_vendor(name, food_type, location):
         return False
     
     # no reading error occured    
-    vendor_data.update({name: [name, food_type, location]}) # add new vendor
+    # vendor_data.update({name: [name, food_type, location]}) # add new vendor
+    vendor_data[name] = [name, food_type, location]
     write_result = dict_to_json(json_path, vendor_data) # write data back to file
 
     if write_result == "data written": # written successfully
@@ -155,7 +159,7 @@ def update_vendor(name, new_data: list):
     old_data[2] = new_data[1] # overwrite location
     # now the list old_data should be [name, NEW food type, NEW location] bc cant update names, this is why i had to add this bit and change all the parameters slightly
 
-    vendor_data.update({name: [old_data]}) # update vendor
+    vendor_data.update({name: old_data}) # update vendor
     write_result = dict_to_json(json_path, vendor_data) # write data back to file
 
     if write_result == "data written": # written successfully
