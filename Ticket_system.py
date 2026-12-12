@@ -72,3 +72,11 @@ if __name__ == "__main__":
         update_ticket(ticket_name, new_price, new_quantity)
 
         print("Ticket updated successfully!")
+
+    elif choice == "4":
+        tickets = load_ticket_data()
+        ticket_name = input("Enter the ticket name to delete: ")
+
+        delete_ticket(ticket_name)
+
+        print("Ticket deleted successfully!")
