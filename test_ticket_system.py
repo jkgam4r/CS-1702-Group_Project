@@ -1,7 +1,7 @@
 from Ticket_system import add_ticket, load_ticket_data, update_ticket, delete_ticket
 
 def test_add_ticket():
-    add_ticket(t"VIP", 100, 50)
+    add_ticket("VIP", 100, 50)
 
     data = load_ticket_data()
     assert len(data) == 1

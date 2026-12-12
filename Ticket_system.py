@@ -4,10 +4,12 @@ def load_ticket_data():
         with open("Ticket_Data.json", "r") as file:
             data = json.load(file)
             return data
-    except:
-        return "File not found or error in loading data"
+    except Exception as e:
+        print(e)
+        return []
 
 def add_ticket(name, price, quantity):
+    tickets = load_ticket_data()
     ticket_data = {
         "Ticket_Type": name,
         "Price": price,
@@ -15,6 +17,9 @@ def add_ticket(name, price, quantity):
         "Quantity": quantity
     }
     tickets.append(ticket_data)
+
+    with open("Ticket_Data.json", "w") as file:
+        json.dump(tickets, file, indent=4)
 
 def update_ticket(ticket_name, new_price, new_quantity):
     tickets = load_ticket_data()
@@ -35,13 +40,6 @@ def delete_ticket(ticket_name):
     with open("Ticket_Data.json", "w") as file:
         json.dump(tickets, file, indent=4)
 
-        
-def delete_ticket(tickets, name):
-    for ticket in tickets:
-        if ticket["Ticket_Type"] == name:
-            tickets.remove(ticket)
-            break
-
 
 if __name__ == "__main__":
     print("1. Load Ticket Data")
@@ -60,9 +58,7 @@ if __name__ == "__main__":
         name = input("Enter ticket name: ")
         price = float(input("Enter ticket price: "))
         quantity = int(input("Enter ticket quantity: "))
-        add_ticket(tickets, name, price, quantity)
-
-        with open("Ticket_Data.json", "w") as file:
-            json.dump(tickets, file, indent=4)
+        
+        add_ticket(name, price, quantity)
 
         print("Ticket added successfully!")
