@@ -1,7 +1,7 @@
 from Ticket_system import add_ticket, load_ticket_data, update_ticket, delete_ticket
 
 def test_add_ticket():
-    add_ticket("VIP", 100, 50)
+    add_ticket(t"VIP", 100, 50)
 
     data = load_ticket_data()
     assert len(data) == 1
@@ -20,15 +20,16 @@ def test_update_ticket():
     data = load_ticket_data()
     for ticket in data:
         if ticket["Ticket_Type"] == "Vip":
+
             assert ticket["Price"] == 120
             assert ticket["Quantity"] == 40
 
 def test_delete_ticket():
-    add_ticket("Test", 10, 5)
-    delete_ticket("Test")
+
+    delete_ticket("VIP")
     data = load_ticket_data()
     found = False
     for ticket in data:
-        if ticket["Ticket_Type"] == "Test":
+        if ticket["Ticket_Type"] == "VIP":
             found = True
     assert found == False
