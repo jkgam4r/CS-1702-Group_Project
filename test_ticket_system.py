@@ -1,4 +1,4 @@
-from Ticket_system import add_ticket, load_ticket_data, update_ticket
+from Ticket_system import add_ticket, load_ticket_data, update_ticket, delete_ticket
 
 def test_add_ticket():
     tickets = []
@@ -30,3 +30,15 @@ def test_update_ticket():
 
     assert tickets[0]["Price"] == 120
     assert tickets[0]["Quantity"] == 40
+
+def test_delete_ticket():
+    tickets = [
+        {
+            "Ticket_Type": "Vip",
+            "Price": 100,
+            "Quantity": 50
+        }
+    ]
+
+    delete_ticket(tickets, "Vip")
+    assert len(tickets) == 0

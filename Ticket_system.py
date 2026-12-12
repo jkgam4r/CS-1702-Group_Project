@@ -22,6 +22,12 @@ def update_ticket(tickets, name, new_price, new_quantity):
             ticket["Quantity"] = new_quantity
             break
         
+def delete_ticket(tickets, name):
+    for ticket in tickets:
+        if ticket["Ticket_Type"] == name:
+            tickets.remove(ticket)
+            break
+
 
 if __name__ == "__main__":
     print("1. Load Ticket Data")
