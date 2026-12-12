@@ -9,9 +9,10 @@ def load_ticket_data():
 
 def add_ticket(tickets, name, price, quantity):
     ticket_data = {
-        "name": name,
-        "price": price,
-        "quantity": quantity
+        "Ticket_Type": name,
+        "Price": price,
+        "Ticket_Sold": 0,
+        "Quantity": quantity
     }
     tickets.append(ticket_data)
 
@@ -32,6 +33,23 @@ def delete_ticket(tickets, name):
 if __name__ == "__main__":
     print("1. Load Ticket Data")
     print("2. Add Ticket")
+    print("3. Update Ticket")
+    print("4. Delete Ticket")
 
     choice = input("Enter your choice: ")
 
+    if choice == "1":
+        data = load_ticket_data()
+        print(data)
+
+    elif choice == "2":
+        tickets = load_ticket_data()
+        name = input("Enter ticket name: ")
+        price = float(input("Enter ticket price: "))
+        quantity = int(input("Enter ticket quantity: "))
+        add_ticket(tickets, name, price, quantity)
+
+        with open("Ticket_Data.json", "w") as file:
+            json.dump(tickets, file, indent=4)
+
+        print("Ticket added successfully!")
