@@ -58,7 +58,17 @@ if __name__ == "__main__":
         name = input("Enter ticket name: ")
         price = float(input("Enter ticket price: "))
         quantity = int(input("Enter ticket quantity: "))
-        
+
         add_ticket(name, price, quantity)
 
         print("Ticket added successfully!")
+
+    elif choice == "3":
+        tickets = load_ticket_data()
+        ticket_name = input("Enter the ticket name to update: ")
+        new_price = float(input("Enter the new price: "))
+        new_quantity = int(input("Enter the new quantity: "))
+
+        update_ticket(ticket_name, new_price, new_quantity)
+
+        print("Ticket updated successfully!")
