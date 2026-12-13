@@ -1,4 +1,4 @@
-from main.stage_manager import delete_Stage
+from main.stage_manager import delete_stage
 
 def setup_file(tmp_path, monkeypatch):
     file = tmp_path / "Stage_Data.json"
@@ -7,28 +7,28 @@ def setup_file(tmp_path, monkeypatch):
 
 def test_T29(tmp_path, monkeypatch):
     setup_file(tmp_path, monkeypatch)
-    assert delete_Stage('stage 1') == 'Stage deleted'
+    assert delete_stage('stage 1') == 'Stage deleted'
 
 def test_T30(tmp_path, monkeypatch):
     setup_file(tmp_path, monkeypatch)
-    assert delete_Stage('stage 2') == 'Stage deleted'
+    assert delete_stage('stage 2') == 'Stage deleted'
 
 def test_T31(tmp_path, monkeypatch):
     setup_file(tmp_path, monkeypatch)
-    assert delete_Stage('stage 4') == 'Stage not found'
+    assert delete_stage('stage 4') == 'Stage not found'
 
 def test_T32(tmp_path, monkeypatch):
     setup_file(tmp_path, monkeypatch)
-    assert delete_Stage(51234) == 'Invalid input'
+    assert delete_stage(51234) == 'Invalid input'
 
 def test_T33(tmp_path, monkeypatch):
     setup_file(tmp_path, monkeypatch)
-    assert delete_Stage('') == 'Invalid input'
+    assert delete_stage('') == 'Invalid input'
 
 def test_T34(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
-    assert delete_Stage('stage 1') == 'Failed to load dict'
+    assert delete_stage('stage 1') == 'Failed to load dict'
 
 def test_T35(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
-    assert delete_Stage(5) == 'Invalid input'
+    assert delete_stage(5) == 'Invalid input'

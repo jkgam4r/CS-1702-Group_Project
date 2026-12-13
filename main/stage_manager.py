@@ -9,3 +9,6 @@ def view_stage(stage_name):
 
 def add_stage(stage_data):
     return
+
+def delete_stage(stage_name):
+    return
