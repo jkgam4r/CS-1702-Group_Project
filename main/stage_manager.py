@@ -41,6 +41,16 @@ def view_stage(stage_name):
     except:
         return 'failed to load data'
     
+    stage_ID = getID(stage_name)
+    
+    if stage_ID in data.keys():
+        return data[stage_ID]
+    else:
+        return 'stage not found'
+    
+    
+    
+    
     
 def add_stage(stage_data):
     return
@@ -62,6 +72,7 @@ def load_data(path):
         return "failed to load data" #error message if data load fails
 
 def write_data(path, key, data): #write data to dict func, takes key and data - temporary function to establish JSON handling
+    
     try:
         with open(path, 'r') as file:
             loaded_data = json.load(file) #open the file and load the data
