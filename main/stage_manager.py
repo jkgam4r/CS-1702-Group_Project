@@ -17,22 +17,31 @@ def getID(stage_name):
     
 
 def Validate_Stage_Data(stage_data):
-    
-    if type(stage_data) == list:
-        
-        if len(stage_data) == 3:
+    if type(stage_data) == list: #check that type is list
+           
+        if len(stage_data) == 3:  #check theres only 3 items
             
             valid_types = [str, int, str]
-            for i in range (0, 2):
-                if type(stage_data[i]) == valid_types[i]:
-                    return 'Valid Input'
+            
+            for i in range (0, 2): #check each data value matches requirements
+                if type(stage_data[i]) != valid_types[i]:
+                    return 'invalid input'
                 
-    return 'Invalid Input'
+            return 'valid input'
         
+    return 'invalid input'
+
 
 def view_stage(stage_name):
-    return
-
+    if type(stage_name) != str:
+        return 'invalid input'
+    
+    try:
+        data = load_data('main/stage_data.json')
+    except:
+        return 'failed to load data'
+    
+    
 def add_stage(stage_data):
     return
 
@@ -41,3 +50,29 @@ def delete_stage(stage_name):
 
 def update_stage(stage_data):
     return
+
+import json #import json module
+
+def load_data(path):
+    try:
+        with open(path, 'r') as file:
+            data = json.load(file) #open the file and load the data
+        return data
+    except:
+        return "failed to load data" #error message if data load fails
+
+def write_data(path, key, data): #write data to dict func, takes key and data - temporary function to establish JSON handling
+    try:
+        with open(path, 'r') as file:
+            loaded_data = json.load(file) #open the file and load the data
+    except:
+        return "failed to load data" #error message if data fails to load
+
+    loaded_data[key] = data
+
+    try:
+        with open(path, 'w') as file: #open file in write mode
+            json.dump(loaded_data, file) #write over existing data with new data
+        return 'data written'
+    except:
+        return 'data could not be written' #error message if data could be loaded but new data not written
