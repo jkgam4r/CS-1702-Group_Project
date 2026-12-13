@@ -12,3 +12,6 @@ def add_stage(stage_data):
 
 def delete_stage(stage_name):
     return
+
+def update_stage(stage_data):
+    return
