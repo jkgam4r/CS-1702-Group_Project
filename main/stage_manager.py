@@ -1,12 +1,20 @@
 def getID(stage_name):
     try:
+        if stage_name == '': #check if empty string
+            return None
+        
         stageID = ''
-        strings = stage_name.split()
-        for string in strings:
+        strings = stage_name.split() #break name into strings
+        
+        for string in strings: #loop through each string adding underscores
             stageID = stageID + string + '_'
+        stageID = stageID[:-1]
+        
         return stageID
+    
     except:
         return None
+    
 
 def Validate_Stage_Data(stage_data):
     return
