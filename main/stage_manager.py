@@ -6,3 +6,6 @@ def Validate_Stage_Data(stage_data):
 
 def view_stage(stage_name):
     return
+
+def add_stage(stage_data):
+    return
