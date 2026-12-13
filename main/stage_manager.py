@@ -33,13 +33,17 @@ def Validate_Stage_Data(stage_data):
 
 
 def view_stage(stage_name):
-    if type(stage_name) != str:
+    if type(stage_name) != str or stage_name ==  '':
         return 'invalid input'
     
     try:
         data = load_data('main/stage_data.json')
     except:
         return 'failed to load data'
+
+    
+    if type(data) != dict: #checks if data failed to load
+        return data
     
     stage_ID = getID(stage_name)
     
