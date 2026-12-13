@@ -17,7 +17,18 @@ def getID(stage_name):
     
 
 def Validate_Stage_Data(stage_data):
-    return
+    
+    if type(stage_data) == list:
+        
+        if len(stage_data) == 3:
+            
+            valid_types = [str, int, str]
+            for i in range (0, 2):
+                if type(stage_data[i]) == valid_types[i]:
+                    return 'Valid Input'
+                
+    return 'Invalid Input'
+        
 
 def view_stage(stage_name):
     return
