@@ -83,7 +83,7 @@ def add_stage(stage_data):
 
 def delete_stage(stage_name):
     
-    if type(stage_name) != str:
+    if type(stage_name) != str or stage_name == '':
         return 'invalid input'
     
     stage_ID = getID(stage_name)
