@@ -11,7 +11,6 @@ def test_add_ticket():
 
 def test_load_ticket_data():
     data = load_ticket_data()
-    print(data)
 
     assert data != "File not found or error in loading data"
 
