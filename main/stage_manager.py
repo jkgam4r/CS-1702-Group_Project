@@ -74,7 +74,7 @@ def add_stage(stage_data):
     
     written = write_data('main/stage_data.json', stage_ID, stage_data)
     
-    if written == 'data_written':
+    if written == 'data written':
         return "new stage added"
     else:   
         return "data write error"    
@@ -113,3 +113,6 @@ def write_data(path, key, data): #write data to dict func, takes key and data - 
         return 'data written'
     except:
         return 'data could not be written' #error message if data could be loaded but new data not written
+
+
+print (add_stage(['stage 3', 500, 'liverpool']))

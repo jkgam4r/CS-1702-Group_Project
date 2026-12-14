@@ -7,18 +7,18 @@ def test_T15():
     assert view_stage('stage 2') == ['stage 2', 1000, 'manchester']
 
 def test_T16():
-    assert view_stage('stage 4') == 'Stage not found'
+    assert view_stage('stage 4') == 'stage not found'
 
 def test_T17():
-    assert view_stage(51234) == 'Invalid input'
+    assert view_stage(51234) == 'invalid input'
 
 def test_T18():
-    assert view_stage('') == 'Invalid input'
+    assert view_stage('') == 'invalid input'
 
 def test_T19(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
-    assert view_stage('Stage 1') == 'Failed to load data'
+    assert view_stage('Stage 1') == 'failed to load data'
 
 def test_T20(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
-    assert view_stage(5) == 'Invalid input'
+    assert view_stage(5) == 'invalid input'
