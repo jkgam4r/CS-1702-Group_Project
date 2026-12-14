@@ -1,3 +1,5 @@
+import json #import json module
+
 def getID(stage_name):
     try:
         if stage_name == '': #check if empty string
@@ -15,7 +17,6 @@ def getID(stage_name):
     except:
         return None
     
-
 def Validate_Stage_Data(stage_data):
     if type(stage_data) == list: #check that type is list
            
@@ -31,13 +32,12 @@ def Validate_Stage_Data(stage_data):
         
     return 'invalid input'
 
-
 def view_stage(stage_name):
-    if type(stage_name) != str or stage_name ==  '':
+    if type(stage_name) != str or stage_name ==  '': #check input valid
         return 'invalid input'
     
     try:
-        data = load_data('main/stage_data.json')
+        data = load_data('main/stage_data.json') #try load data
     except:
         return 'failed to load data'
 
@@ -47,14 +47,10 @@ def view_stage(stage_name):
     
     stage_ID = getID(stage_name)
     
-    if stage_ID in data.keys():
+    if stage_ID in data.keys(): #search for stage
         return data[stage_ID]
     else:
-        return 'stage not found'
-    
-    
-    
-    
+        return 'stage not found'    
     
 def add_stage(stage_data):
     
@@ -72,21 +68,43 @@ def add_stage(stage_data):
         return 'stage name taken'
     
     
-    written = write_data('main/stage_data.json', stage_ID, stage_data)
+    written = write_data('main/stage_data.json', stage_ID, stage_data) #write data to file
     
-    if written == 'data written':
+    if written == 'data written': #check whether data was written
         return "new stage added"
     else:   
         return "data write error"    
-    
-
 
 def delete_stage(stage_name):
     
-    if type(stage_name) != str or stage_name == '':
+    if type(stage_name) != str or stage_name == '': #check if input is valid
         return 'invalid input'
     
-    stage_ID = getID(stage_name)
+    stage_ID = getID(stage_name) #get the id of the stage
+    
+    data = load_data('main/stage_data.json') #load data
+    
+    if type(data) != dict: #check data loaded correctly
+        return 'failed to load dict'
+    
+    if stage_ID not in data.keys(): #check if the stage is present
+        return 'stage not found'
+    
+    del data[stage_ID] #delete stage
+    
+    try: #write new data to file
+        with open('main/stage_data.json', 'w') as file:
+            json.dump(data, file)
+            
+        return 'stage deleted'
+    except:
+        return 'failed to write to dict'
+    
+def update_stage(stage_data):
+    if Validate_Stage_Data(stage_data) == 'invalid input': #ensure valid input
+        return 'invalid input'
+    
+    stage_ID = getID(stage_data[0]) #get id for stage
     
     data = load_data('main/stage_data.json')
     
@@ -96,20 +114,22 @@ def delete_stage(stage_name):
     if stage_ID not in data.keys():
         return 'stage not found'
     
-    del data[stage_ID]
+    data[stage_ID][1] = stage_data[1]
+    data[stage_ID][2] = stage_data[2]
     
-    try:
+    try: #write new data to file
         with open('main/stage_data.json', 'w') as file:
             json.dump(data, file)
             
-        return 'stage deleted'
+        return 'stage updated'
     except:
         return 'failed to write to dict'
+    
+    
+    
+    
 
-def update_stage(stage_data):
-    return
 
-import json #import json module
 
 def load_data(path):
     try:
