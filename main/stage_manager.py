@@ -82,7 +82,29 @@ def add_stage(stage_data):
 
 
 def delete_stage(stage_name):
-    return
+    
+    if type(stage_name) != str:
+        return 'invalid input'
+    
+    stage_ID = getID(stage_name)
+    
+    data = load_data('main/stage_data.json')
+    
+    if type(data) != dict:
+        return 'failed to load dict'
+    
+    if stage_ID not in data.keys():
+        return 'stage not found'
+    
+    del data[stage_ID]
+    
+    try:
+        with open('main/stage_data.json', 'w') as file:
+            json.dump(data, file)
+            
+        return 'stage deleted'
+    except:
+        return 'failed to write to dict'
 
 def update_stage(stage_data):
     return
@@ -113,6 +135,3 @@ def write_data(path, key, data): #write data to dict func, takes key and data - 
         return 'data written'
     except:
         return 'data could not be written' #error message if data could be loaded but new data not written
-
-
-print (add_stage(['stage 3', 500, 'liverpool']))
