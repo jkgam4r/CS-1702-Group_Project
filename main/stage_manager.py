@@ -106,30 +106,25 @@ def update_stage(stage_data):
     
     stage_ID = getID(stage_data[0]) #get id for stage
     
-    data = load_data('main/stage_data.json')
+    data = load_data('main/stage_data.json') #load data 
     
-    if type(data) != dict:
+    if type(data) != dict: #check that data is loaded
         return 'failed to load dict'
     
-    if stage_ID not in data.keys():
+    if stage_ID not in data.keys(): #ensure stage exists
         return 'stage not found'
     
-    data[stage_ID][1] = stage_data[1]
+    data[stage_ID][1] = stage_data[1] #overwrite existing data with new data
     data[stage_ID][2] = stage_data[2]
     
     try: #write new data to file
         with open('main/stage_data.json', 'w') as file:
             json.dump(data, file)
             
-        return 'stage updated'
+        return 'stage updated' #return error/sucess message
     except:
         return 'failed to write to dict'
     
-    
-    
-    
-
-
 
 def load_data(path):
     try:
