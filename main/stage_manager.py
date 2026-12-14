@@ -57,7 +57,29 @@ def view_stage(stage_name):
     
     
 def add_stage(stage_data):
-    return
+    
+    if Validate_Stage_Data(stage_data) == 'invalid input': #ensure valid data error
+        return 'invalid input'
+    
+    stage_ID = getID(stage_data[0])
+    
+    data = load_data('main/stage_data.json')
+    
+    if type(data) != dict: #failed to load dict error check
+        return 'load data error'
+    
+    if stage_ID in data.keys(): #name taken error
+        return 'stage name taken'
+    
+    
+    written = write_data('main/stage_data.json', stage_ID, stage_data)
+    
+    if written == 'data_written':
+        return "new stage added"
+    else:   
+        return "data write error"    
+    
+
 
 def delete_stage(stage_name):
     return
