@@ -175,9 +175,9 @@ def delete_vendor(name):
         return "invalid data"
 
     # if vendor exists
-    vendor_exists = view_vendor(name) # use index 0 to access the true or false part
+    vendor_exists = view_vendor(name)
     if vendor_exists == "vendor not found in dictionary": # vendor not found
-        return "vendor cannot be updated as it doesnt exist"
+        return "vendor cannot be deleted as it doesnt exist"
     elif type(vendor_exists) != list:
         return vendor_exists
 
