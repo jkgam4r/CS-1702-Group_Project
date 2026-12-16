@@ -1,2 +1,5 @@
 def getID(performer_name):
     return
+
+def Validate_Performer_Data(performer_data):
+    return
