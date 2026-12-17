@@ -6,3 +6,6 @@ def Validate_Performer_Data(performer_data):
 
 def view_performer(performer_name):
     return
+
+def add_performer(performer_name):
+    return
