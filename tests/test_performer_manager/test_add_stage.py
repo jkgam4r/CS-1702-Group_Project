@@ -34,5 +34,5 @@ def test_T27(tmp_path, monkeypatch):
     assert add_performer(['green day', 'pop-rock', 'greenday@gmail.com']) == 'load data error'
     
 def test_T28(tmp_path, monkeypatch):
-    monkeypatch.chdur(tmp_path)
+    monkeypatch.chdir(tmp_path)
     assert add_performer(2) == 'invalid input'
