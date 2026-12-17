@@ -3,3 +3,6 @@ def getID(performer_name):
 
 def Validate_Performer_Data(performer_data):
     return
+
+def view_performer(performer_name):
+    return
