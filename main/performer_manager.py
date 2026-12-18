@@ -9,3 +9,6 @@ def view_performer(performer_name):
 
 def add_performer(performer_name):
     return
+
+def delete_performer(performer_name):
+    return
