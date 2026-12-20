@@ -12,3 +12,6 @@ def add_performer(performer_name):
 
 def delete_performer(performer_name):
     return
+
+def update_performer(performer_name):
+    return
