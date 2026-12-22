@@ -1,21 +1,25 @@
 from main.performer_manager import add_performer
 
 def setup_file(tmp_path, monkeypatch):
-    file = tmp_path / 'performer_data.json'
+    folder = tmp_path / 'main'
+    folder.mkdir()
+    
+    file = folder / 'performer_data.json'
     file.write_text('{"performer_name": ["performer name", "genre", "email"], "str": ["str", "str", "str"]}')
+    
     monkeypatch.chdir(tmp_path)
     
 def test_T21(tmp_path, monkeypatch):
     setup_file(tmp_path, monkeypatch)
-    assert add_performer(['green day', 'pop-rock', 'greenday@gmail.com']) == 'New performer added'
+    assert add_performer(['green day', 'pop-rock', 'greenday@gmail.com']) == 'new performer added'
     
 def test_T22(tmp_path, monkeypatch):
     setup_file(tmp_path, monkeypatch)
-    assert add_performer(['Maroon 5', 'pop', 'maroon5@gmail.com']) == 'New performer added'
+    assert add_performer(['Maroon 5', 'pop', 'maroon5@gmail.com']) == 'new performer added'
     
 def test_T23(tmp_path, monkeypatch):
     setup_file(tmp_path, monkeypatch)
-    assert add_performer(['performer name', 'rock', 'email.com']) == 'Performer name taken'
+    assert add_performer(['performer name', 'rock', 'email.com']) == 'performer name taken'
     
 def test_T24(tmp_path, monkeypatch):
     setup_file(tmp_path, monkeypatch)

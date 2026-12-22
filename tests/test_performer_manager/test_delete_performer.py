@@ -1,10 +1,14 @@
 from main.performer_manager import delete_performer
 
 def setup_file(tmp_path, monkeypatch):
-    file = tmp_path / 'performer_data.json'
-    file.write_text('{"performer_name": ["perfromer name", "genre", "email"], "str": ["str", "str", "str"]}')
+    folder = tmp_path / 'main'
+    folder.mkdir()
+    
+    file = folder / 'performer_data.json'
+    file.write_text('{"performer_name": ["performer name", "genre", "email"], "str": ["str", "str", "str"]}')
+    
     monkeypatch.chdir(tmp_path)
-
+    
 def test_T29(tmp_path, monkeypatch):
     setup_file(tmp_path, monkeypatch)
     assert delete_performer('performer name') == 'Performer Deleted'

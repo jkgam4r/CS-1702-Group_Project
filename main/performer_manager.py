@@ -64,9 +64,29 @@ def view_performer(performer_name):
         return data[performer_ID]
     else:
         return 'performer not found'
+    
 
-def add_performer(performer_name):
-    return
+
+def add_performer(performer_data):
+    if Validate_Performer_Data(performer_data) == 'invalid input':
+        return 'invalid input'
+    
+    performer_ID = getID(performer_data[0])
+    
+    data = load_data('main/performer_data.json')
+    
+    if type(data) != dict:
+        return 'load data error'
+    
+    if performer_ID in data.keys():
+        return 'performer name taken'
+    
+    written = write_data('main/performer_data.json', performer_ID, performer_data)
+    
+    if written == 'data written':
+        return 'new performer added'
+    else:
+        return 'data write error'
 
 def delete_performer(performer_name):
     return
