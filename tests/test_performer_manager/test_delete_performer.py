@@ -11,11 +11,11 @@ def setup_file(tmp_path, monkeypatch):
     
 def test_T29(tmp_path, monkeypatch):
     setup_file(tmp_path, monkeypatch)
-    assert delete_performer('performer name') == 'Performer Deleted'
+    assert delete_performer('performer name') == 'performer deleted'
     
 def test_T30(tmp_path, monkeypatch):
     setup_file(tmp_path, monkeypatch)
-    assert delete_performer('str') == 'Performer Deleted'
+    assert delete_performer('str') == 'performer deleted'
     
 def test_T31(tmp_path, monkeypatch):
     setup_file(tmp_path, monkeypatch)

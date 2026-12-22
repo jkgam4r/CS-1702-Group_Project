@@ -89,7 +89,28 @@ def add_performer(performer_data):
         return 'data write error'
 
 def delete_performer(performer_name):
-    return
+    
+    if type(performer_name) != str or performer_name == '':
+        return 'invalid input'
+    
+    performer_ID = getID(performer_name)
+    
+    data = load_data('main/performer_data.json')
+    
+    if type(data) != dict:
+        return 'failed to load error'
+    
+    if performer_ID not in data.keys():
+        return 'performer not found'
+    
+    del data[performer_ID]
+    
+    try:
+        with open('main/performer_data.json', 'w') as file:
+            json.dump(data, file)
+        return 'performer deleted'
+    except:
+        return 'failed to write to dict'
 
 def update_performer(performer_name):
     return
