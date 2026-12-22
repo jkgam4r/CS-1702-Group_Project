@@ -5,7 +5,8 @@ def load_data(path):
         with open (path, 'r') as file:
             data = json.load(file)
         return data
-    except:
+    except Exception as e:
+        print(e)
         return "failed to load data"
     
 def write_data(path, key, data):
@@ -49,7 +50,20 @@ def Validate_Performer_Data(performer_data):
     return 'invalid input'
 
 def view_performer(performer_name):
-    return
+    if type(performer_name) != str or performer_name == '':
+        return 'invalid input'
+    
+    data = load_data('main/performer_data.json')
+    if data == 'failed to load data':
+        return 'failed to load data'
+    
+    
+    performer_ID = getID(performer_name)
+    
+    if performer_ID in data.keys():
+        return data[performer_ID]
+    else:
+        return 'performer not found'
 
 def add_performer(performer_name):
     return

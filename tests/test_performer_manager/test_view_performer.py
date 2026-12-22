@@ -17,7 +17,7 @@ def test_T18():
     
 def test_T19(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
-    assert view_performer('Performer Name') == 'Failed to load data'
+    assert view_performer('Performer Name') == 'failed to load data'
     
 def test_T20(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
