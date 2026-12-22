@@ -1,11 +1,12 @@
 def getID(performer_name):
     try:
+        if performer_name == '':
+            return None
         performerID = ''
-        strings = performer_name.split()
-        strings = strings.lower()
+        strings = performer_name.lower().split()
         for string in strings:
             performerID = performerID + string + '_'
-        return performerID
+        return performerID[:-1]
     except:
         return None
 
