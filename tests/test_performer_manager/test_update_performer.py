@@ -1,8 +1,12 @@
 from main.performer_manager import update_performer
 
 def setup_file(tmp_path, monkeypatch):
-    file = tmp_path / 'performer_data.json'
+    folder = tmp_path / 'main'
+    folder.mkdir()
+    
+    file = folder / 'performer_data.json'
     file.write_text('{"performer_name": ["performer name", "genre", "email"], "str": ["str", "str", "str"]}')
+    
     monkeypatch.chdir(tmp_path)
     
 def test_T36(tmp_path, monkeypatch):
