@@ -1,6 +1,28 @@
 import json
 
-
+def load_data(path):
+    try:
+        with open (path, 'r') as file:
+            data = json.load(file)
+        return data
+    except:
+        return "failed to load data"
+    
+def write_data(path, key, data):
+    try:
+        with open (path, 'r') as file:
+            loaded_data = json.load(file)
+    except:
+        return "failed to load data"
+    
+    loaded_data[key] = data
+    
+    try:
+        with open (path, 'w') as file:
+            json.dump(loaded_data, file)
+        return 'data written'
+    except:
+        return 'data could not be written'
 
 
 def getID(performer_name):
