@@ -1,5 +1,13 @@
 def getID(performer_name):
-    return
+    try:
+        performerID = ''
+        strings = performer_name.split()
+        strings = strings.lower()
+        for string in strings:
+            performerID = performerID + string + '_'
+        return performerID
+    except:
+        return None
 
 def Validate_Performer_Data(performer_data):
     return
