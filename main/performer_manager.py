@@ -112,5 +112,28 @@ def delete_performer(performer_name):
     except:
         return 'failed to write to dict'
 
-def update_performer(performer_name):
-    return
+def update_performer(performer_data):
+    if Validate_Performer_Data(performer_data) == 'invalid input':
+        return 'invalid input'
+    
+    performer_ID = getID(performer_data[0])
+    
+    data = load_data('main/performer_data.json')
+    
+    if type(data) != dict:
+        return 'failed to load error'
+    
+    if performer_ID not in data.keys():
+        return 'performer not found'
+    
+    data[performer_ID][1] = performer_data[1]
+    data[performer_ID][2] = performer_data[2]
+    
+    try:
+        with open('main/performer_data.json', 'w') as file:
+            json.dump(data, file)
+            
+        return 'performer updated'
+    except:
+        return 'failed to write to dict'
+
